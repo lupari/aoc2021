@@ -26,7 +26,7 @@ object Day12:
     case _ => Set.empty
 
   def search(start: Node)(nf: (Node) => Set[Node]) =
-    val nodes = Graphs.bfs(start)(nf)
+    val nodes = Graphs.bfs.traverse(start)(nf)
     nodes.count(_._1.path.head == "end")
 
   def parse(input: List[String]): Caves =

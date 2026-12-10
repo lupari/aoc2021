@@ -1,7 +1,7 @@
 package challenge
 
 import scala.io.Source
-import lib.Points.{Point, Position}
+import lib.Points.Point
 
 object Day02:
 
@@ -37,5 +37,5 @@ object Day02:
 
   val input: List[Cmd] = Source.fromResource("day02.txt").getLines().map(parse).toList
 
-  def partOne(): Int = input.foldLeft(Pos1(Position.zero))(advance).product
-  def partTwo(): Int = input.foldLeft(Pos2(Position.zero))(advance).product
+  def partOne(): Int = input.foldLeft(Pos1(Point.zero))(advance).product
+  def partTwo(): Int = input.foldLeft(Pos2(Point.zero))(advance).product

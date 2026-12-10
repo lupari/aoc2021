@@ -11,11 +11,11 @@ object Day05:
 
   def intersections(lines: List[Line]): Int =
     lines
-      .flatMap(_.points())
+      .flatMap(_.points)
       .groupBy(identity)
       .values
       .count(_.length > 1)
 
   val input: List[Line] = Source.fromResource("day05.txt").getLines().map(parse).toList
-  def partOne(): Int    = intersections(input.filter(l => l.dx == 0 || l.dy == 0))
+  def partOne(): Int    = intersections(input.filter(l => l.p.x == l.q.x || l.p.y == l.q.y))
   def partTwo(): Int    = intersections(input)

@@ -16,7 +16,7 @@ object Day09:
     def helper(xs: Set[Point], acc: List[Set[Point]]): List[Set[Point]] = xs match
       case s if s.isEmpty => acc
       case s =>
-        val basin = Graphs.bfs(s.head)(_.neighbors.filterNot(grid(_) == 9)).keySet
+        val basin = Graphs.bfs.traverse(s.head)(_.neighbors.filterNot(grid(_) == 9)).keySet
         helper(s -- basin, acc :+ basin)
 
     helper(lowPoints.keySet, Nil)
