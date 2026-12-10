@@ -33,7 +33,7 @@ object Graphs:
     ): (Map[A, Int], Option[(A, Int)]) =
       val seen: mutable.Map[A, Int] = mutable.Map.empty
       val unseen: mutable.PriorityQueue[(Int, Int, A)] =
-        mutable.PriorityQueue.empty(Ordering.by(-_._1))
+        mutable.PriorityQueue.empty(using Ordering.by(-_._1))
       unseen.enqueue((hf(start), 0, start))
       while unseen.nonEmpty do
         val (_, dist, node) = unseen.dequeue()
@@ -52,7 +52,7 @@ object Graphs:
         cf: (A, A) => Int
     ): (Map[A, Int], Option[(A, Int)]) =
       val seen: mutable.Map[A, Int]               = mutable.Map.empty
-      val unseen: mutable.PriorityQueue[(Int, A)] = mutable.PriorityQueue.empty(Ordering.by(-_._1))
+      val unseen: mutable.PriorityQueue[(Int, A)] = mutable.PriorityQueue.empty(using Ordering.by(-_._1))
       unseen.enqueue((0, start))
       while unseen.nonEmpty do
         val (dist, node) = unseen.dequeue()
